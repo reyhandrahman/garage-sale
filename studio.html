@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Penjual</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+.sign{background:var(--sign);color:var(--sign-ink);padding:22px 0 0}
+.sign .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+.sign h1{font:clamp(30px,5vw,46px)/1 var(--display)}
+.sign p{margin:6px 0 0;max-width:52ch}
+.sign .btn{border-color:var(--sign-ink);color:var(--sign-ink)}
+.sign .btn.solid{background:var(--sign-ink);color:var(--sign)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.sign .tabs{display:flex;gap:4px;margin-top:20px;justify-content:flex-start;align-items:end}
+.tabs button{border:0;background:transparent;padding:12px 18px;font-weight:700;border-radius:12px 12px 0 0;cursor:pointer;color:var(--sign-ink);min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:28px 80px}
+.warn{background:#fff1c2;color:#4a3700;border:1.5px solid #e6c44a;padding:12px 16px;border-radius:12px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar input{max-width:320px}
+.bar .count{margin-left:auto;color:var(--muted);font-size:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px}
+.item{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid}
+.item .ph{aspect-ratio:4/5;background:#eee center/cover}
+.item .b{padding:12px;display:grid;gap:8px}
+.item h3{font-size:16px}
+.item .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item select{min-height:38px;padding:4px 8px;font-size:14px;width:auto;flex:1}
+.item .btn{min-height:38px;padding:0 14px;font-size:14px}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:48px 20px;text-align:center;color:var(--muted)}
+.empty h2{font:28px/1.1 var(--display);color:var(--ink);margin-bottom:8px}
+
+/* editor */
+.ed{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.stage{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:14px}
+.canvasbox{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:repeating-conic-gradient(#0000000d 0 25%,#0000 0 50%) 0 0/24px 24px}
+.canvasbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.canvasbox .busy{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:color-mix(in srgb,var(--card) 82%,transparent);font-weight:600;padding:20px}
+.meter{height:8px;width:220px;max-width:100%;background:var(--line);border-radius:9px;overflow:hidden;margin:0 auto}
+.meter i{display:block;height:100%;background:var(--ink);width:0}
+.drop{display:grid;place-content:center;text-align:center;gap:8px;aspect-ratio:4/5;border:2px dashed var(--line);border-radius:10px;cursor:pointer;padding:20px;color:var(--muted)}
+.drop strong{font:24px/1.1 var(--display);color:var(--ink)}
+.drop.over{border-color:var(--ink);background:color-mix(in srgb,var(--sign) 25%,transparent)}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.thumb{flex:none;width:76px;aspect-ratio:4/5;border-radius:8px;border:2px solid transparent;background:#ddd center/cover;cursor:pointer;position:relative;padding:0}
+.thumb[aria-current=true]{border-color:var(--ink)}
+.thumb .st{position:absolute;inset:auto 4px 4px 4px;font-size:11px;font-weight:700;background:rgba(0,0,0,.7);color:#fff;border-radius:6px;padding:1px 4px}
+.thumb.add{display:grid;place-content:center;border:2px dashed var(--line);background:none;font-size:28px;color:var(--muted)}
+.ctl{display:grid;gap:14px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.sw .asli{background:linear-gradient(135deg,#8aa 0,#cb9 50%,#987 100%)}
+.rng{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.rng output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ink);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.minor{display:flex;flex-wrap:wrap;gap:8px}
+.minor .btn{min-height:38px;font-size:14px;padding:0 14px}
+form.f{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:14px 0;border-top:1.5px solid var(--line)}
+.foot .sp{flex:1}
+.lbl{font-size:14px;font-weight:600;margin-bottom:6px}
+.set{max-width:640px}
+.hint{color:var(--muted);font-size:14px;margin:0}
+@media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.rng{grid-template-columns:6em minmax(0,1fr) 3em}}
+</style>
+</head>
+<body>
+<header class="sign">
+  <div class="wrap">
+    <div>
+      <h1>Studio Penjual</h1>
+      <p>Upload foto barang, AI bikin jadi foto produk yang rapi, lalu terbitkan ke halaman toko.</p>
+    </div>
+    <div class="acts">
+      <a class="btn" href="index.html?preview" target="_blank" rel="noopener">Lihat toko</a>
+      <button class="btn" id="importBtn" type="button">Import katalog</button>
+      <button class="btn solid" id="exportBtn" type="button">Export katalog.json</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
+  <div class="wrap tabs" role="tablist">
+    <button role="tab" id="tab-items" aria-selected="true" type="button">Barang <span id="nItems"></span></button>
+    <button role="tab" id="tab-settings" aria-selected="false" type="button">Pengaturan toko</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="warn" id="waWarn" hidden>
+    <span>Nomor WhatsApp belum diisi, pembeli belum bisa chat kamu.</span>
+    <button class="btn" type="button" id="goSettings">Isi sekarang</button>
+  </div>
+
+  <section id="view-list">
+    <div class="bar">
+      <button class="btn solid" id="addBtn" type="button">+ Tambah barang</button>
+      <input type="search" id="q" placeholder="Cari barang…" aria-label="Cari barang">
+      <span class="count" id="count"></span>
+    </div>
+    <div id="items" class="items"></div>
+  </section>
+
+  <section id="view-editor" hidden>
+    <div class="ed">
+      <div class="stage">
+        <div id="dropZone" class="drop" tabindex="0" role="button" aria-label="Upload foto barang">
+          <strong>Taruh foto di sini</strong>
+          <span>atau klik untuk pilih. Bisa beberapa foto sekaligus; foto pertama jadi sampul.</span>
+          <span style="font-size:13px">Tips: foto di tempat terang, barang utuh kelihatan, background apa saja.</span>
+        </div>
+        <div id="canvasBox" class="canvasbox" hidden>
+          <canvas id="cv" width="540" height="675"></canvas>
+          <div class="busy" id="busy" hidden><span id="busyText">Memproses…</span><div class="meter"><i id="busyBar"></i></div></div>
+        </div>
+        <div class="strip" id="strip"></div>
+        <input type="file" id="photoFile" accept="image/*" multiple hidden>
+        <div class="ctl" id="ctl" hidden>
+          <div>
+            <div class="lbl">Background</div>
+            <div class="sw" id="swatches"></div>
+          </div>
+          <div class="rng"><label for="rScale">Ukuran</label><input type="range" id="rScale" min="0.55" max="0.98" step="0.01"><output id="oScale"></output></div>
+          <div class="rng"><label for="rY">Posisi</label><input type="range" id="rY" min="-0.12" max="0.12" step="0.005"><output id="oY"></output></div>
+          <div class="rng"><label for="rB">Kecerahan</label><input type="range" id="rB" min="0.8" max="1.45" step="0.01"><output id="oB"></output></div>
+          <div>
+            <div class="lbl">Bayangan</div>
+            <div class="seg" id="shadowSeg">
+              <button type="button" data-v="lembut">Lembut</button>
+              <button type="button" data-v="lantai">Di lantai</button>
+              <button type="button" data-v="none">Tanpa</button>
+            </div>
+          </div>
+          <button class="btn" type="button" id="aiModelBtn" style="background:#5b3fd1;border-color:#5b3fd1;color:#fff">Buat foto model (AI Gemini)</button>
+          <div class="minor">
+            <button class="btn ghost" type="button" id="applyAll">Terapkan ke semua foto</button>
+            <button class="btn ghost" type="button" id="autoB">Kecerahan otomatis</button>
+            <button class="btn ghost" type="button" id="makeCover">Jadikan sampul</button>
+            <button class="btn danger" type="button" id="delPhoto">Hapus foto</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="f" id="form" novalidate>
+        <h2 id="edTitle" style="font:30px/1.1 var(--display)">Barang baru</h2>
+        <label class="field"><span>Nama barang *</span><input type="text" name="name" required maxlength="80" placeholder="Kemeja linen Uniqlo, putih"></label>
+        <div class="two">
+          <label class="field"><span>Harga (Rp) *</span><input type="number" name="price" required min="0" step="1000" inputmode="numeric" placeholder="75000"></label>
+          <label class="field"><span>Harga awal (opsional)</span><input type="number" name="priceOld" min="0" step="1000" inputmode="numeric" placeholder="299000"><small>Ditampilkan dicoret</small></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>Kategori</span><select name="category"></select></label>
+          <label class="field"><span>Ukuran</span><input type="text" name="size" maxlength="20" placeholder="M / 32 / 42"></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>Merek</span><input type="text" name="brand" maxlength="40" placeholder="Uniqlo"></label>
+          <label class="field"><span>Kondisi</span><select name="condition"></select></label>
+        </div>
+        <label class="field"><span>Deskripsi</span><textarea name="desc" maxlength="1000" placeholder="Dipakai 3x, tidak ada noda. Lebar dada 54 cm, panjang 72 cm."></textarea><small>Tulis ukuran badan (lebar dada, panjang) biar pembeli nggak banyak tanya.</small></label>
+        <label class="field"><span>Status</span><select name="status"></select></label>
+        <div class="foot">
+          <button class="btn solid" type="submit" id="saveBtn">Simpan barang</button>
+          <button class="btn ghost" type="button" id="cancelBtn">Batal</button>
+          <span class="sp"></span>
+          <button class="btn danger" type="button" id="delBtn" hidden>Hapus barang</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-settings" class="set" hidden>
+    <form class="f" id="setForm">
+      <label class="field"><span>Nama toko</span><input type="text" name="shopName" maxlength="40"></label>
+      <label class="field"><span>Tagline</span><input type="text" name="tagline" maxlength="120"></label>
+      <label class="field"><span>Nomor WhatsApp *</span><input type="tel" name="whatsapp" inputmode="tel" placeholder="0812 3456 7890"><small id="waPreview">Format 08… atau +62… otomatis disesuaikan.</small></label>
+      <label class="field"><span>Lokasi (untuk COD / ambil)</span><input type="text" name="location" maxlength="60" placeholder="Jakarta Selatan"></label>
+      <label class="field"><span>Info pengiriman / catatan</span><textarea name="note" maxlength="300"></textarea></label>
+      <div class="foot"><button class="btn solid" type="submit">Simpan pengaturan</button><a class="btn ghost" id="testWa" href="#" target="_blank" rel="noopener">Tes link WhatsApp</a></div>
+    </form>
+    <h2 style="font:26px/1.1 var(--display);margin:36px 0 10px">Foto model AI (Gemini)</h2>
+    <form class="f" id="aiForm" autocomplete="off">
+      <p class="hint">Opsional. Pakai API key Gemini kamu sendiri (buat di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>). Key hanya disimpan di browser ini, tidak ikut ke catalog.json, tidak ikut ter-upload ke GitHub. Tiap foto yang dibuat dihitung biaya oleh Google sesuai tarif akun kamu.</p>
+      <label class="field"><span>Gemini API key</span><input type="password" name="key" placeholder="AIza…" spellcheck="false" autocomplete="off"><small id="keyState"></small></label>
+      <label class="field"><span>Model</span><input type="text" name="model" list="modelList" spellcheck="false"><datalist id="modelList"></datalist><small>Kalau model default sudah tidak tersedia, klik "Cek model" untuk melihat yang bisa dipakai key kamu.</small></label>
+      <div class="foot"><button class="btn solid" type="submit">Simpan</button><button class="btn ghost" type="button" id="checkModels">Cek model</button><button class="btn danger" type="button" id="forgetKey">Hapus key</button></div>
+    </form>
+    <h2 style="font:26px/1.1 var(--display);margin:36px 0 10px">Cara menerbitkan toko</h2>
+    <ol class="hint" style="padding-left:20px;display:grid;gap:6px">
+      <li>Klik <b>Export katalog.json</b>, simpan file-nya ke folder project ini (timpa yang lama).</li>
+      <li>Upload folder project ke hosting statis gratis (Netlify Drop, GitHub Pages, Vercel). Lihat README.</li>
+      <li>Bagikan link-nya. Tiap ada barang baru / laku, ulangi langkah 1 lalu upload lagi.</li>
+    </ol>
+  </section>
+</main>
+
+<dialog id="aiDlg" aria-labelledby="aiTitle">
+  <form class="f" id="aiGen" style="padding:clamp(18px,3vw,28px)" method="dialog">
+    <h2 id="aiTitle" style="font:28px/1.1 var(--display)">Foto model AI</h2>
+    <p class="hint">Gemini membuat foto baru dari foto yang sedang dipilih. Hasilnya ditambahkan sebagai foto baru; foto asli tetap ada. Cek ulang warna &amp; detailnya mirip barang aslinya sebelum disimpan.</p>
+    <div><div class="lbl">Jenis foto</div><div class="seg" id="aiSubject"></div></div>
+    <div id="aiPersonOpts" style="display:grid;gap:14px">
+      <div><div class="lbl">Framing</div><div class="seg" id="aiFrame"></div></div>
+      <label class="chk" style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px"><input type="checkbox" id="aiFace" style="width:20px;height:20px;accent-color:var(--ink)"> Potong wajah (dari dagu ke bawah)</label>
+    </div>
+    <div id="aiSceneBox"><div class="lbl">Latar</div><div class="seg" id="aiScene"></div></div>
+    <label class="field"><span>Arahan tambahan (opsional)</span><input type="text" id="aiExtra" maxlength="200" placeholder="mis. dipadukan dengan celana jeans putih"></label>
+    <div class="canvasbox" id="aiOutBox" hidden style="max-width:320px"><img id="aiOut" alt="Hasil foto model AI" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+    <p id="aiStatus" class="hint" aria-live="polite"></p>
+    <div class="foot">
+      <button class="btn solid" type="button" id="aiGo">Buat foto</button>
+      <button class="btn ghost" type="button" id="aiAdd" hidden>Tambahkan ke barang</button>
+      <span class="sp"></span>
+      <button class="btn ghost" type="button" id="aiClose">Tutup</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="js/studio.js"></script>
+</body>
+</html>

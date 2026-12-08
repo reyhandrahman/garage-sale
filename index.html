@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Sale</title>
+<meta name="description" content="Preloved pakaian dan barang pilihan. Lihat foto, cek ukuran, langsung chat WhatsApp untuk booking.">
+<meta property="og:title" content="Garage Sale">
+<meta property="og:description" content="Preloved pakaian dan barang pilihan. Chat langsung via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+.sign{background:var(--sign);color:var(--sign-ink);position:relative;overflow:hidden}
+.sign .wrap{padding-block:clamp(28px,5vw,56px) clamp(26px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+.sign h1{font:clamp(40px,8vw,84px)/.95 var(--display);letter-spacing:.01em;transform:rotate(-1.5deg);transform-origin:left bottom}
+.sign p{margin:14px 0 0;font-size:clamp(16px,2vw,19px);max-width:46ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-weight:600;font-size:15px}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.sign .btn.wa{box-shadow:0 3px 0 var(--sign-ink)}
+.tape{position:absolute;width:120px;height:28px;background:rgba(255,255,255,.55);top:10px;right:8%;transform:rotate(8deg)}
+.preview{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;padding:8px 16px;font-weight:600}
+
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 360px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools input,.tools select{min-height:40px;width:auto;flex:0 1 200px}
+.tools label.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;min-height:40px;cursor:pointer;white-space:nowrap}
+.tools input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+
+main{padding-block:28px 120px}
+.sum{color:var(--muted);font-size:15px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(14px,2vw,24px)}
+.card{position:relative;display:grid;gap:10px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.card .ph{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--line)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.card:hover img{transform:scale(1.035)}
+.card .tag{position:absolute;left:10px;bottom:12px;transform:rotate(-3deg);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.card .tag::before{content:'';position:absolute;left:6px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--bg)}
+.card .tag{padding-left:20px}
+.card .flag{position:absolute;top:10px;left:10px}
+.card.sold img{filter:grayscale(1) opacity(.55)}
+.card.sold .ph::after{content:'LAKU';position:absolute;inset:0;display:grid;place-content:center;font:46px/1 var(--display);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4);transform:rotate(-12deg)}
+.card h3{font-size:16px;font-weight:600;line-height:1.3}
+.card .sub{color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.pick{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:2}
+.pick svg{width:22px;height:22px}
+.pick[aria-pressed=true]{background:var(--sign);color:var(--sign-ink)}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty h2{font:32px/1.1 var(--display);color:var(--ink);margin-bottom:8px}
+
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:20;max-width:calc(100vw - 24px)}
+.dock b{white-space:nowrap}
+.dock .btn.ghost{border-color:transparent;color:var(--bg);padding:0 12px}
+
+/* detail */
+.dt{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.gal{position:relative;background:var(--line)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#111;cursor:pointer;font-size:22px}
+.gal .prev{left:10px}.gal .next{right:10px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots i.on{background:#fff}
+.info{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px;overflow:auto;max-height:calc(100dvh - 24px)}
+.info h2{font-size:clamp(24px,3vw,32px)}
+.price{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.price .tag{font-size:24px;padding:10px 16px 9px}
+.price s{color:var(--muted)}
+.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;font-size:15px}
+.specs dt{color:var(--muted)}.specs dd{margin:0;font-weight:600}
+.desc{white-space:pre-line;margin:0}
+.note{font-size:14px;color:var(--muted);border-top:1.5px solid var(--line);padding-top:12px;margin:0}
+.info .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.close{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);cursor:pointer;font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+footer{border-top:1.5px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+@media(max-width:760px){.dt{grid-template-columns:minmax(0,1fr)}.info{max-height:none}dialog{overflow:auto}}
+@media(max-width:600px){.dock{left:10px;right:10px;transform:none;padding-left:16px}.dock b{flex:1;white-space:normal;font-size:14px;line-height:1.25}.dock .btn{padding:0 12px}
+.sign .wrap{grid-template-columns:minmax(0,1fr)}.tools input[type=search]{flex:1 1 100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card .tag{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="preview" id="previewBar" hidden>Mode pratinjau: data diambil dari Studio di browser ini, belum tentu sama dengan yang sudah diterbitkan.</div>
+<header class="sign">
+  <span class="tape" aria-hidden="true"></span>
+  <div class="wrap">
+    <div>
+      <h1 id="shopName">Garage Sale</h1>
+      <p id="tagline"></p>
+      <div class="meta" id="meta"></div>
+    </div>
+    <a class="btn wa" id="chatTop" href="#" target="_blank" rel="noopener" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      Chat penjual
+    </a>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+    <input type="search" id="q" placeholder="Cari: kemeja, nike, M…" aria-label="Cari barang">
+    <select id="sort" aria-label="Urutkan">
+      <option value="new">Terbaru</option>
+      <option value="low">Harga terendah</option>
+      <option value="high">Harga tertinggi</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="hideSold"> Sembunyikan yang laku</label>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="sum" id="sum" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<div class="dock" id="dock" hidden>
+  <b id="dockN"></b>
+  <button class="btn ghost" id="dockClear" type="button">Hapus</button>
+  <a class="btn wa" id="dockWa" href="#" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+</div>
+
+<dialog id="dlg" aria-labelledby="dName">
+  <button class="close" id="dClose" type="button" aria-label="Tutup">×</button>
+  <div class="dt">
+    <div class="gal">
+      <div class="slides" id="slides" tabindex="0" aria-label="Foto barang"></div>
+      <button class="nav prev" id="prev" type="button" aria-label="Foto sebelumnya">‹</button>
+      <button class="nav next" id="next" type="button" aria-label="Foto berikutnya">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="info">
+      <div id="dFlag"></div>
+      <h2 id="dName"></h2>
+      <div class="price" id="dPrice"></div>
+      <dl class="specs" id="dSpecs"></dl>
+      <p class="desc" id="dDesc"></p>
+      <p class="note" id="dNote"></p>
+      <div class="acts">
+        <a class="btn wa" id="dWa" href="#" target="_blank" rel="noopener">Chat untuk beli</a>
+        <button class="btn ghost" id="dPick" type="button">Tandai</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="js/shop.js"></script>
+</body>
+</html>
